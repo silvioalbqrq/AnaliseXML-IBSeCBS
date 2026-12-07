@@ -224,6 +224,12 @@
         check(t.vPIS.sum === 1.65 && t.vCOFINS.sum === 7.60, 'PIS/COFINS: entram nos totais');
     });
 
+    // 11. Nome do relatório impresso: "Relatório DDMMYYYY".
+    run('Nome do relatório', function () {
+        check(A.reportTitle(new Date(2026, 11, 7)) === 'Relatório 07122026', 'data com dois dígitos');
+        check(A.reportTitle(new Date(2026, 0, 5)) === 'Relatório 05012026', 'dia e mês com zero à esquerda');
+    });
+
     A.reset();
     if (typeof A.renderAll === 'function') A.renderAll();
 

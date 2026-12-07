@@ -1418,6 +1418,16 @@ document.querySelectorAll('[data-reveal]').forEach(function (link) {
     });
 });
 
+// ---------- Nome do relatório impresso ----------
+// O navegador usa document.title como nome sugerido do PDF.
+const PAGE_TITLE = document.title;
+function reportTitle(date) {
+    return 'Relatório ' + String(date.getDate()).padStart(2, '0') +
+        String(date.getMonth() + 1).padStart(2, '0') + date.getFullYear();
+}
+window.addEventListener('beforeprint', () => { document.title = reportTitle(new Date()); });
+window.addEventListener('afterprint', () => { document.title = PAGE_TITLE; });
+
 // ---------- Ganchos para o autoteste ----------
 window.AnalisaXML = {
     parseXMLText,
@@ -1429,6 +1439,7 @@ window.AnalisaXML = {
     audit() { return loadedFiles.map(f => ({ file: f, ...reconcileFile(f) })); },
     csvText,
     brl,
+    reportTitle,
     renderAll
 };
 
