@@ -100,7 +100,7 @@ main.page{position:relative;z-index:2;margin-top:-42px;padding-bottom:36px}
 .error-box button{float:right;border:0;background:transparent;color:var(--red);font-size:16px;line-height:1;cursor:pointer}
 
 /* Cartões */
-.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);border-top:0;transition:border-color .18s,box-shadow .18s,transform .18s}
 .card:hover{border-color:#c7d8f8;box-shadow:var(--shadow);transform:translateY(-1px)}
 .card.highlight{border-color:#bfead9;background:linear-gradient(180deg,#ffffff 0%,var(--emerald-soft) 100%)}
@@ -252,7 +252,7 @@ tbody tr:hover{background-color:#f2f7ff}
   .hero-sub{font-size:8px;margin:2px 0 0;color:#dbe6f3}
   .hero-stats{display:none !important}
   .table-container,.card,.legend{box-shadow:none}
-  .summary-grid{grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px}
+  .summary-grid{grid-template-columns:repeat(9,1fr);gap:3px;margin-bottom:3px}
   .summary-grid .card{padding:4px 6px;border-radius:6px}
   .summary-grid .card-title{font-size:7px;line-height:1.2;height:2.4em;overflow:hidden;margin-bottom:2px;letter-spacing:0}
   .summary-grid .card-value{font-size:12px;line-height:1.15}
@@ -405,6 +405,8 @@ tbody tr:hover{background-color:#f2f7ff}
             <div class="card"><div class="card-title">Total dos Produtos (vProd)</div><div class="card-value" id="lblTotalProd">—</div><div class="card-desc" id="lblTotalProdDesc">Soma do valor nominal dos itens</div></div>
             <div class="card highlight"><div class="card-title" style="color:#15803d;">Base de Cálculo IBS/CBS (&lt;vBC&gt;)</div><div class="card-value" id="lblTotalBC" style="color:#166534;">—</div><div class="card-desc" id="lblTotalBCDesc">Somente valor do XML</div></div>
             <div class="card"><div class="card-title">ICMS Próprio (vICMS)</div><div class="card-value" id="lblTotalICMS" style="color:#9f1239;">—</div><div class="card-desc" id="lblTotalICMSDesc">ICMS próprio dos itens</div></div>
+            <div class="card"><div class="card-title">Total PIS/Pasep</div><div class="card-value" id="lblTotalPIS" style="color:#0f766e;">—</div><div class="card-desc" id="lblTotalPISDesc">PIS dos itens</div></div>
+            <div class="card"><div class="card-title">Total COFINS</div><div class="card-value" id="lblTotalCOFINS" style="color:#0f766e;">—</div><div class="card-desc" id="lblTotalCOFINSDesc">COFINS dos itens</div></div>
             <div class="card"><div class="card-title">ICMS ST (retido/recolhido)</div><div class="card-value" id="lblTotalICMSST" style="color:#9f1239;">—</div><div class="card-desc" id="lblTotalICMSSTDesc">Soma de vICMSST e vICMSSTRet</div></div>
             <div class="card"><div class="card-title">Total IBS (Estadual + Municipal)</div><div class="card-value" id="lblTotalIBS" style="color:#b45309;">—</div><div class="card-desc" id="lblTotalIBSDesc">Soma de IBS UF + IBS Mun</div></div>
             <div class="card"><div class="card-title">Total CBS (Federal)</div><div class="card-value" id="lblTotalCBS" style="color:#0369a1;">—</div><div class="card-desc" id="lblTotalCBSDesc">Contribuição sobre Bens e Serviços</div></div>
@@ -448,16 +450,16 @@ tbody tr:hover{background-color:#f2f7ff}
             <table id="itemsTable">
                 <caption class="sr-only">Itens das notas fiscais com CST/CSOSN do ICMS, ICMS próprio, ICMS ST, base e valores de IBS e CBS</caption>
                 <colgroup>
-                    <col style="width:5%"><col style="width:13%"><col style="width:6.5%"><col style="width:9%">
-                    <col style="width:7.5%"><col style="width:8%"><col style="width:8%"><col style="width:7.5%">
-                    <col style="width:7.5%"><col style="width:7.5%"><col style="width:6.5%"><col style="width:7.5%">
-                    <col style="width:6.5%">
+                    <col style="width:4.5%"><col style="width:10%"><col style="width:6%"><col style="width:8%">
+                    <col style="width:7%"><col style="width:7%"><col style="width:6.5%"><col style="width:6.5%">
+                    <col style="width:6.5%"><col style="width:6.5%"><col style="width:7%"><col style="width:6%">
+                    <col style="width:6%"><col style="width:6.5%"><col style="width:6.5%">
                 </colgroup>
                 <thead>
                     <tr class="group-header">
                         <th colspan="3" scope="colgroup" class="gh-item">1. Identificação / Nota</th>
                         <th colspan="4" scope="colgroup" class="gh-icms">2. ICMS (CST / CSOSN)</th>
-                        <th colspan="2" scope="colgroup" class="gh-bc text-right">3. Valoração & BC</th>
+                        <th colspan="4" scope="colgroup" class="gh-bc text-right">3. Valoração & BC</th>
                         <th colspan="3" scope="colgroup" class="gh-ibs text-center">4. IBS (CST / UF / Mun)</th>
                         <th colspan="1" scope="colgroup" class="gh-cbs text-center">5. CBS (Federal)</th>
                     </tr>
@@ -470,7 +472,9 @@ tbody tr:hover{background-color:#f2f7ff}
                         <th scope="col" class="text-right">pICMS / vICMS</th>
                         <th scope="col" class="text-right">ICMS ST (BC / alíq. / valor)</th>
                         <th scope="col" class="text-right">Vlr. Produto</th>
-                        <th scope="col" class="text-right">BC IBS/CBS</th>
+                        <th scope="col" class="text-right">PIS (alíq. / valor)</th>
+                        <th scope="col" class="text-right">COFINS (alíq. / valor)</th>
+                        <th scope="col" class="text-right" title="Base informada no XML. Na transição 2026–2032, a lei manda excluir ICMS, PIS/Pasep e COFINS da base (LC 214/2025, art. 12, §2º, V).">BC IBS/CBS</th>
                         <th scope="col" class="text-center">CST / ClassTrib IBS</th>
                         <th scope="col" class="text-center">Alíq. UF / Mun</th>
                         <th scope="col" class="text-right">Vlr. IBS (UF / Mun / Total)</th>
@@ -478,7 +482,7 @@ tbody tr:hover{background-color:#f2f7ff}
                     </tr>
                 </thead>
                 <tbody id="tableBody">
-                    <tr><td colspan="13" class="empty-state">Nenhum arquivo XML carregado ainda. Selecione XMLs, uma pasta ou um .zip acima (modelos 55 e 65).</td></tr>
+                    <tr><td colspan="15" class="empty-state">Nenhum arquivo XML carregado ainda. Selecione XMLs, uma pasta ou um .zip acima (modelos 55 e 65).</td></tr>
                 </tbody>
             </table>
         </div>
@@ -638,6 +642,8 @@ function readNoteTotals(infNFe) {
     return {
         vProd: icmsTot ? getTagNumber(icmsTot, 'vProd') : null,
         vICMS: icmsTot ? getTagNumber(icmsTot, 'vICMS') : null,
+        vPIS: icmsTot ? getTagNumber(icmsTot, 'vPIS') : null,
+        vCOFINS: icmsTot ? getTagNumber(icmsTot, 'vCOFINS') : null,
         vICMSST: icmsTot ? (getTagNumber(icmsTot, 'vICMSST') ?? getTagNumber(icmsTot, 'vST')) : null,
         vNF: icmsTot ? getTagNumber(icmsTot, 'vNF') : null,
         vBCIBSCBS: ibsTot ? getTagNumber(ibsTot, 'vBCIBSCBS') : null,
@@ -679,6 +685,23 @@ function parseICMS(det) {
     out.stValue = vICMSST !== null ? vICMSST : vICMSSTRet;
     out.stKind = vICMSST !== null ? 'recolhido' : (vICMSSTRet !== null ? 'retido' : null);
     out.stOwn = vICMSST;
+    return out;
+}
+
+// PIS/COFINS: o grupo pode vir como PISAliq, PISQtde, PISNT, PISOutr ou PISST
+// (idem COFINS). Lê o primeiro filho e as tags de alíquota/valor do grupo.
+function parseContrib(det, groupName, rateTag, valueTag) {
+    const out = { tipo: null, cst: null, vBC: null, rate: null, value: null };
+    const parent = firstTag(det, groupName);
+    if (!parent) return out;
+    let node = null;
+    for (let k = 0; k < parent.children.length; k++) { node = parent.children[k]; break; }
+    if (!node) return out;
+    out.tipo = node.localName || node.tagName;
+    out.cst = getTagValue(node, 'CST');
+    out.vBC = getTagNumber(node, 'vBC');
+    out.rate = getTagNumber(node, rateTag);
+    out.value = getTagNumber(node, valueTag);
     return out;
 }
 
@@ -766,6 +789,8 @@ function parseXMLText(xmlText, sourceName) {
             if (!prod) return;
             const icms = parseICMS(det);
             const ibs = parseIBSCBS(det);
+            const pis = parseContrib(det, 'PIS', 'pPIS', 'vPIS');
+            const cofins = parseContrib(det, 'COFINS', 'pCOFINS', 'vCOFINS');
             parsedItems.push({
                 gid: ++globalId,
                 fileId,
@@ -787,6 +812,14 @@ function parseXMLText(xmlText, sourceName) {
                 ncm: getTagValue(prod, 'NCM') || null,
                 cfop: getTagValue(prod, 'CFOP') || null,
                 vProd: getTagNumber(prod, 'vProd'),
+                pisCST: pis.cst,
+                pisVBC: pis.vBC,
+                pisRate: pis.rate,
+                pisValue: pis.value,
+                cofinsCST: cofins.cst,
+                cofinsVBC: cofins.vBC,
+                cofinsRate: cofins.rate,
+                cofinsValue: cofins.value,
                 icmsTipo: icms.tipo,
                 icmsOrig: icms.orig,
                 icmsCST: icms.cstVal,
@@ -962,9 +995,16 @@ function stHtml(item) {
     return out;
 }
 
+function contribHtml(rate, value, cst) {
+    if (rate === null && value === null) return '<span class="empty-cell">—</span>';
+    const title = cst ? ' title="CST ' + esc(cst) + '"' : '';
+    return '<div' + title + '>' + fmtAliq(rate) + '</div>' +
+        '<div style="font-weight:700;">' + fmtMoney(value) + '</div>';
+}
+
 function renderTable() {
     const tbody = document.getElementById('tableBody');
-    tbody.innerHTML = '';
+    tbody.replaceChildren();
     const filtered = getFiltered();
     const pageSize = parseInt(document.getElementById('pageSize').value, 10) || 50;
     const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -976,7 +1016,7 @@ function renderTable() {
         new Set(filtered.map(i => i.fileId)).size + ' nota(s) · pág. ' + currentPage + '/' + totalPages + ')';
 
     if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="13" class="empty-state">Nenhum item para exibir. Carregue XMLs (55/65) ou ajuste o filtro.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="15" class="empty-state">Nenhum item para exibir. Carregue XMLs (55/65) ou ajuste o filtro.</td></tr>';
     } else {
         pageItems.forEach((item) => {
             const tr = document.createElement('tr');
@@ -1001,6 +1041,8 @@ function renderTable() {
                 '<td class="text-right" data-label="pICMS / vICMS"><div>' + fmtAliq(item.icmsPICMS) + '</div><div style="font-weight:700;">' + fmtMoney(item.icmsVICMS) + '</div></td>' +
                 '<td class="text-right" data-label="ICMS ST">' + stHtml(item) + '</td>' +
                 '<td class="text-right" data-label="Vlr. Produto">' + fmtMoney(item.vProd) + '</td>' +
+                '<td class="text-right" data-label="PIS">' + contribHtml(item.pisRate, item.pisValue, item.pisCST) + '</td>' +
+                '<td class="text-right" data-label="COFINS">' + contribHtml(item.cofinsRate, item.cofinsValue, item.cofinsCST) + '</td>' +
                 '<td class="text-right" data-label="BC IBS/CBS">' + (item.vBC === null ? '<span class="empty-cell">—</span>' : '<span class="badge-bc">R$ ' + fmtNum(item.vBC) + '</span>') + '</td>' +
                 '<td class="text-center" data-label="CST / ClassTrib IBS"><span class="badge-cst">' + fmtTxt(item.cstIBS) + ' / ' + fmtTxt(item.cClassTrib) + '</span>' + special + '</td>' +
                 '<td class="text-center nowrap" data-label="Alíq. UF / Mun"><div><strong style="color:#b45309;">' + fmtAliq(item.pIBSUF) + '</strong> <span style="font-size:10px;color:#5d6e80;">UF</span></div>' +
@@ -1034,7 +1076,7 @@ function renderPagination(total, pageSize, totalPages, start, shown) {
     pag.style.display = total ? 'flex' : 'none';
     document.getElementById('pageInfo').innerText = total ? ('Exibindo ' + (start + 1) + '–' + (start + shown) + ' de ' + total + ' itens') : '';
     const box = document.getElementById('pageButtons');
-    box.innerHTML = '';
+    box.replaceChildren();
     const mk = (label, page, disabled, active) => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -1083,6 +1125,8 @@ function computeTotals(list) {
         vProd: sumField(chosen, 'vProd'),
         vBC: sumField(chosen, 'vBC'),
         vICMS: sumField(chosen, 'icmsVICMS'),
+        vPIS: sumField(chosen, 'pisValue'),
+        vCOFINS: sumField(chosen, 'cofinsValue'),
         vICMSST: sumField(chosen, 'icmsST'),
         vIBS: sumField(chosen, 'vIBSTotal'),
         vCBS: sumField(chosen, 'vCBS')
@@ -1114,6 +1158,8 @@ function calculateTotals(filtered) {
     setCard('lblTotalProd', t.vProd, 'Soma do valor nominal dos itens');
     setCard('lblTotalBC', t.vBC, 'Somente valor do XML');
     setCard('lblTotalICMS', t.vICMS, 'ICMS próprio dos itens');
+    setCard('lblTotalPIS', t.vPIS, 'PIS dos itens');
+    setCard('lblTotalCOFINS', t.vCOFINS, 'COFINS dos itens');
     setCard('lblTotalICMSST', t.vICMSST, 'Soma de vICMSST e vICMSSTRet');
     setCard('lblTotalIBS', t.vIBS, 'Soma de IBS UF + IBS Mun');
     setCard('lblTotalCBS', t.vCBS, 'Contribuição sobre Bens e Serviços');
@@ -1180,6 +1226,8 @@ function reconcileFile(f) {
     const checks = [];
     auditAdd(checks, 'vProd', f.noteTotals.vProd, 'vProd', items);
     auditAdd(checks, 'vICMS', f.noteTotals.vICMS, 'icmsVICMS', items);
+    auditAdd(checks, 'vPIS', f.noteTotals.vPIS, 'pisValue', items);
+    auditAdd(checks, 'vCOFINS', f.noteTotals.vCOFINS, 'cofinsValue', items);
     auditAdd(checks, 'vICMSST / vST', f.noteTotals.vICMSST, 'icmsSTOwn', items);
     auditAdd(checks, 'vBC IBSCBS', f.noteTotals.vBCIBSCBS, 'vBC', items);
     auditAdd(checks, 'vIBS', f.noteTotals.vIBS, 'vIBSTotal', items);
@@ -1224,7 +1272,7 @@ function renderFiles() {
     const chips = document.getElementById('fileChips');
     document.getElementById('fileCount').innerText = loadedFiles.length;
     panel.style.display = loadedFiles.length ? 'block' : 'none';
-    chips.innerHTML = '';
+    chips.replaceChildren();
     loadedFiles.forEach(f => {
         const el = document.createElement('span');
         el.className = 'file-chip';
@@ -1247,7 +1295,7 @@ function renderErrors() {
     const eb = document.getElementById('errorBox');
     if (!loadErrors.length) {
         eb.style.display = 'none';
-        eb.innerHTML = '';
+        eb.replaceChildren();
         return;
     }
     eb.style.display = 'block';
@@ -1282,6 +1330,7 @@ const CSV_HEADERS = [
     'Arquivo', 'Modelo', 'NF', 'Serie', 'Chave', 'Emitente', 'Situacao', 'cStat', 'Item', 'Codigo', 'Descricao',
     'NCM', 'CFOP', 'CST_ICMS_Tipo', 'Orig', 'Orig_Desc', 'CST_CSOSN', 'CST_CSOSN_Valor', 'CST_CSOSN_Desc',
     'BC_ICMS', 'Aliq_ICMS', 'VLR_ICMS', 'ICMS_ST_Tipo', 'BC_ICMS_ST', 'Aliq_ICMS_ST', 'VLR_ICMS_ST',
+    'CST_PIS', 'BC_PIS', 'Aliq_PIS', 'VLR_PIS', 'CST_COFINS', 'BC_COFINS', 'Aliq_COFINS', 'VLR_COFINS',
     'CST_IBS', 'cClassTrib', 'IBS_Grupos_Especiais', 'Valor_Produto', 'BC_IBSCBS',
     'Aliq_IBS_UF', 'VLR_IBS_UF', 'Aliq_IBS_Mun', 'VLR_IBS_Mun', 'VLR_IBS_Total', 'Aliq_CBS', 'VLR_CBS'
 ];
@@ -1307,6 +1356,8 @@ function exportToCSV() {
             csvText(item.icmsCSTLabel), csvText(item.icmsCST), csvText(cstCsosnDesc(item.icmsCSTLabel, item.icmsCST)),
             csvNum(item.icmsVBC), csvNum(item.icmsPICMS), csvNum(item.icmsVICMS),
             csvText(item.icmsSTKind), csvNum(item.icmsSTBC), csvNum(item.icmsSTRate), csvNum(item.icmsST),
+            csvText(item.pisCST), csvNum(item.pisVBC), csvNum(item.pisRate), csvNum(item.pisValue),
+            csvText(item.cofinsCST), csvNum(item.cofinsVBC), csvNum(item.cofinsRate), csvNum(item.cofinsValue),
             csvText(item.cstIBS), csvText(item.cClassTrib), csvText(item.ibsSpecial.join('|')),
             csvNum(item.vProd), csvNum(item.vBC),
             csvNum(item.pIBSUF), csvNum(item.vIBSUF), csvNum(item.pIBSMun), csvNum(item.vIBSMun), csvNum(item.vIBSTotal),

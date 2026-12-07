@@ -14,7 +14,7 @@
         return '<det nItem="' + o.nItem + '"><prod>' +
             tag('cProd', o.code || o.nItem) + tag('xProd', o.desc || 'PRODUTO TESTE') +
             tag('NCM', o.ncm || '00000000') + tag('CFOP', o.cfop || '5102') + tag('vProd', o.vProd) +
-            '</prod><imposto>' + (o.icms || '') + (o.ibs || '') + '</imposto></det>';
+            '</prod><imposto>' + (o.icms || '') + (o.pis || '') + (o.cofins || '') + (o.ibs || '') + '</imposto></det>';
     }
 
     function noteXml(o) {
@@ -58,6 +58,12 @@
             '<gIBSUF><pIBSUF>' + puf + '</pIBSUF><vIBSUF>' + vuf + '</vIBSUF></gIBSUF>' +
             '<gIBSMun><pIBSMun>' + pmun + '</pIBSMun><vIBSMun>' + vmun + '</vIBSMun></gIBSMun>' +
             '<gCBS><pCBS>' + pcbs + '</pCBS><vCBS>' + vcbs + '</vCBS></gCBS></gIBSCBS></IBSCBS>';
+    };
+    const PISAliq = function (bc, aliqq, v, cst) {
+        return '<PIS><PISAliq><CST>' + (cst || '01') + '</CST><vBC>' + bc + '</vBC><pPIS>' + aliqq + '</pPIS><vPIS>' + v + '</vPIS></PISAliq></PIS>';
+    };
+    const COFINSAliq = function (bc, aliqq, v, cst) {
+        return '<COFINS><COFINSAliq><CST>' + (cst || '01') + '</CST><vBC>' + bc + '</vBC><pCOFINS>' + aliqq + '</pCOFINS><vCOFINS>' + v + '</vCOFINS></COFINSAliq></COFINS>';
     };
 
     function run(name, fn) {
@@ -197,6 +203,25 @@
         check(A.csvText('+55').indexOf('"\'+') === 0, 'CSV: fórmula + neutralizada');
         check(A.csvText('@cmd').indexOf('"\'@') === 0, 'CSV: fórmula @ neutralizada');
         check(A.csvText('texto normal').indexOf('"texto') === 0, 'CSV: texto normal preservado');
+    });
+
+    // 10. PIS e COFINS lidos do item (composição da BC IBS/CBS).
+    run('PIS e COFINS do item', function () {
+        A.parseXMLText(proc({
+            chave: 'TESTE0010', nNF: '1010', prot: '100',
+            items: [{
+                vProd: '100.00', icms: ICMS00('100.00', '20.00', '20.00'),
+                pis: PISAliq('100.00', '1.65', '1.65'),
+                cofins: COFINSAliq('100.00', '7.60', '7.60'),
+                ibs: IBS('70.75', '0.1000', '0.07', '0.0000', '0.00', '0.9000', '0.64')
+            }],
+            totProd: '100.00', totIcms: '20.00', totNf: '100.00'
+        }), 'pis-cofins.xml');
+        const it = A.items()[0];
+        check(it.pisRate === 1.65 && it.pisValue === 1.65 && it.pisCST === '01', 'PIS: alíquota, valor e CST lidos');
+        check(it.cofinsRate === 7.60 && it.cofinsValue === 7.60 && it.cofinsCST === '01', 'COFINS: alíquota, valor e CST lidos');
+        const t = A.totals();
+        check(t.vPIS.sum === 1.65 && t.vCOFINS.sum === 7.60, 'PIS/COFINS: entram nos totais');
     });
 
     A.reset();

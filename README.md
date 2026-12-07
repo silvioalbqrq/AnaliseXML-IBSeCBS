@@ -12,12 +12,13 @@ Leitor local de XML de NF-e (modelo 55) e NFC-e (modelo 65) para conferir, item 
 - Mostra, por item:
   - CST/CSOSN e origem do ICMS, ICMS próprio (`vBC`, `pICMS`, `vICMS`);
   - ICMS ST recolhido (`vBCST`, `pICMSST`, `vICMSST`) e retido (`vBCSTRet`, `pICMSSTRet`, `vICMSSTRet`);
+  - PIS/Pasep e COFINS do item (`CST`, `vBC`, `pPIS`/`pCOFINS`, `vPIS`/`vCOFINS`), que compõem a base do IBS/CBS na transição de 2026–2032;
   - CST e `cClassTrib` do IBS/CBS;
   - base (`vBC`), alíquotas e valores de IBS UF, IBS Mun e CBS.
 - Lê a situação da nota em `protNFe/infProt/cStat`: autorizada, cancelada, denegada ou sem protocolo.
 - Soma apenas os itens **visíveis no filtro atual e marcados**. Notas canceladas/denegadas continuam na tabela, mas ficam fora dos totais.
 - Exibe `— / não informado` quando a tag não existe no XML. Ausência de tag nunca é convertida em R$ 0,00.
-- Confere os totais do XML (`<ICMSTot>` e `<IBSCBSTot>`) contra a soma dos itens e também a aritmética de cada item (base × alíquota), com tolerância de R$ 0,02 para arredondamento.
+- Confere os totais do XML (`<ICMSTot>` e `<IBSCBSTot>`) contra a soma dos itens — incluindo `vPIS` e `vCOFINS` — e também a aritmética de cada item (base × alíquota), com tolerância de R$ 0,02 para arredondamento.
 - Exporta CSV (UTF-8 com BOM, separador `;`) dos itens visíveis e marcados, com neutralização de fórmulas (=, +, -, @).
 - Imprime ou salva em PDF em A4 paisagem, com todas as colunas visíveis.
 
@@ -40,13 +41,15 @@ Leitor local de XML de NF-e (modelo 55) e NFC-e (modelo 65) para conferir, item 
 | ICMS próprio | `vBC`, `pICMS`, `vICMS` |
 | ICMS ST recolhido | `vBCST`, `pICMSST`, `vICMSST` |
 | ICMS ST retido | `vBCSTRet`, `pICMSSTRet`, `vICMSSTRet` |
+| PIS/Pasep | `det/imposto/PIS/*` (`CST`, `vBC`, `pPIS`, `vPIS`) |
+| COFINS | `det/imposto/COFINS/*` (`CST`, `vBC`, `pCOFINS`, `vCOFINS`) |
 | CST/cClassTrib IBS/CBS | `det/imposto/IBSCBS/CST` e `cClassTrib` |
 | Base IBS/CBS | `IBSCBS/gIBSCBS/vBC` (sem fallback para `vProd`) |
 | IBS UF | `gIBSCBS/gIBSUF/pIBSUF` e `vIBSUF` |
 | IBS Mun | `gIBSCBS/gIBSMun/pIBSMun` e `vIBSMun` |
 | IBS total do item | `gIBSCBS/vIBS` ou `vIBSUF + vIBSMun` |
 | CBS | `gIBSCBS/gCBS/pCBS` e `vCBS` |
-| Totais da nota | `total/ICMSTot` (`vProd`, `vICMS`, `vICMSST`/`vST`, `vNF`) e `total/IBSCBSTot` (`vBCIBSCBS`, `vIBS`, `vCBS`) |
+| Totais da nota | `total/ICMSTot` (`vProd`, `vICMS`, `vPIS`, `vCOFINS`, `vICMSST`/`vST`, `vNF`) e `total/IBSCBSTot` (`vBCIBSCBS`, `vIBS`, `vCBS`) |
 | Situação | `protNFe/infProt/cStat` |
 
 ## Como usar
@@ -74,7 +77,7 @@ Depois acesse `http://localhost:8000/`.
 
 ## Autoteste
 
-Abra `index.html?selftest=1`. O painel no topo mostra o resultado das verificações: nota autorizada, duplicidade, múltiplas NF-e no mesmo XML, totais divergentes, nota cancelada, ausência de IBS/CBS, ICMS ST recolhido/retido, grupo especial e neutralização de CSV. Os fixtures são sintéticos; nenhum XML real é versionado.
+Abra `index.html?selftest=1`. O painel no topo mostra o resultado das verificações: nota autorizada, duplicidade, múltiplas NF-e no mesmo XML, totais divergentes, nota cancelada, ausência de IBS/CBS, ICMS ST recolhido/retido, grupo especial, neutralização de CSV e leitura de PIS/COFINS. Os fixtures são sintéticos; nenhum XML real é versionado.
 
 ## Privacidade
 
